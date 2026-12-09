@@ -26,4 +26,13 @@
                    <8 0 &gpio0 8 0>,
                    <9 0 &gpio0 6 0>;
     };
+
+    /* 振动开关 (Adafruit 2384/1766), 位于 nice!nano 右侧排针:
+     * 一脚接 P0.02 (A1/D19, 输出高电平供电), 另一脚接 P1.15 (A0/D18, 下拉输入, 高电平触发唤醒) */
+    pm_wake_sensor {
+        compatible = "zmk,pm-wake-sensor";
+        status = "okay";
+        power-gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;
+        sensor-gpios = <&gpio1 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+    };
 };
