@@ -3,4 +3,8 @@ if SHIELD_CUSTOM_PRO2
 config ZMK_KEYBOARD_NAME
     default "HHKB Pro2"
 
+# 振动开关唤醒驱动 (zmk,pm-wake-sensor); 该符号无提示, 只能在此默认启用
+config PM_WAKE_SENSOR
+    default y
+
 endif
